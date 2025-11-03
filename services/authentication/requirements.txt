@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+email-validator
+pymongo
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+pydantic-settings

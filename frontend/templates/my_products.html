@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mis productos</h2>
+<a href="/add-product" class="btn-primary">Agregar nuevo producto</a>
+{% if products %}
+<ul>
+    {% for product in products %}
+    <li>
+        <strong>{{ product.name }}</strong> - ${{ product.price }}<br>
+        {{ product.description }}<br>
+        Stock: {{ product.stock }}<br>
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" width="100"><br>
+        {% endif %}
+        <a href="/edit-product/{{ product.id }}">Editar</a>
+        <a href="/delete-product/{{ product.id }}">Eliminar</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No tienes productos publicados.</p>
+{% endif %}
+{% endblock %}

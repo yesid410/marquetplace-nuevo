@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Catálogo de productos</h2>
+{% if products %}
+<ul>
+    {% for product in products %}
+    <li>
+        <strong>{{ product.name }}</strong> - ${{ product.price }}<br>
+        {{ product.description }}<br>
+        Stock: {{ product.stock }}<br>
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" width="100"><br>
+        {% endif %}
+        {% if session.role == "None" %}
+            <form method="post" action="/cart/add">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit">Agregar al carrito</button>
+            </form>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No hay productos disponibles.</p>
+{% endif %}
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+{% endblock %}

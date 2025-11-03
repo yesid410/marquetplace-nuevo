@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+
+{% if cart %}
+<ul>
+    {% for item in cart %}
+    <li>{{ item.name }} - ${{ item.price }}</li>
+    {% endfor %}
+</ul>
+<p><strong>Total: ${{ total }}</strong></p>
+<form method="post" action="/checkout">
+    <button type="submit" class="btn-primary">Pagar</button>
+</form>
+{% else %}
+<p>No tienes productos en tu carrito.</p>
+{% endif %}
+
+{% if success %}
+<p style="color:green;">{{ success }}</p>
+{% endif %}
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% endblock %}
